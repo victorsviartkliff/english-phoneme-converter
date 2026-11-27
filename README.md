@@ -1,25 +1,29 @@
 # English Phoneme Converter
 
-Ferramenta web estática para converter texto em inglês em transcrições **ARPABET** ou **IPA**. A saída ARPABET usa apenas os símbolos fonêmicos, sem os dígitos de acento do CMUdict; por exemplo, `HH AH0 L OW1` aparece como `HH AH L OW`.
+Ferramenta web para converter texto em inglês em transcrições **ARPABET** ou **IPA**. A saída ARPABET simplifica os símbolos removendo os números de acento do CMUdict; por exemplo, `HH AH0 L OW1` aparece como `HH AH L OW`.
 
-## Uso
+## Sotaques e dialetos
 
-Abra `index.html` em um servidor estático ou publique a pasta no GitHub Pages. O navegador carrega `data/cmudict.json` localmente; o texto digitado não é enviado para um servidor externo.
+- **Estados Unidos · General American:** CMU Pronouncing Dictionary, com alternativas quando disponíveis.
+- **Inglês britânico geral, Received Pronunciation, escocês, Lancashire, West Midlands e caribenho:** eSpeak NG via ephone.
 
-O mecanismo usa pronúncias norte-americanas do CMU Pronouncing Dictionary. Palavras com pronúncias alternativas exibem um seletor. Palavras que não constam no dicionário, números e nomes novos são sinalizados sem gerar uma pronúncia estimada.
+Nos dialetos do eSpeak NG, o IPA vem diretamente do mecanismo. A saída ARPABET é uma aproximação mapeada para o inventário simplificado desta ferramenta; algumas distinções regionais não têm um símbolo equivalente no ARPABET. O mecanismo fornece uma pronúncia por palavra e não usa o contexto da frase para decidir homógrafos.
 
-## Atualizar o dicionário
+O texto é processado no navegador. As bases e módulos de pronúncia são baixados do próprio site; o texto não é enviado para um serviço externo.
+
+## Desenvolvimento e publicação
 
 ```sh
 npm install
-npm run build:dictionary
+npm run dev
+npm run build
 ```
 
-O arquivo `data/cmudict.json` é gerado a partir do pacote `cmu-pronouncing-dictionary`.
+O build de publicação é criado em `docs/`, pronto para GitHub Pages configurado para a pasta `/docs` da branch `main`. `npm run build:dictionary` regenera `data/cmudict.json` a partir do pacote `cmu-pronouncing-dictionary`.
 
-## Créditos
+## Créditos e licenças
 
-- [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), mantido pelo Speech Group da Carnegie Mellon University.
-- Distribuição do dicionário para JavaScript: [`cmu-pronouncing-dictionary`](https://github.com/words/cmu-pronouncing-dictionary), versão 3.0.0, licença ISC.
+- [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), distribuído para JavaScript por [`cmu-pronouncing-dictionary`](https://github.com/words/cmu-pronouncing-dictionary), licença ISC.
+- [eSpeak NG](https://github.com/espeak-ng/espeak-ng) e [ephone](https://github.com/sjmik/ephone-js), usados para gerar IPA nos dialetos adicionais, licença GPL-3.0-or-later. O texto da licença está em [LICENSE](./LICENSE).
 
-O IPA é uma conversão ampla dos símbolos ARPABET e das marcas de acento CMU. Ele representa a referência norte-americana do dicionário, não todas as pronúncias possíveis do inglês. A camada de dados conserva os dígitos de acento para gerar IPA; a visualização ARPABET simplificada os omite.
+Este projeto está sob GPL-3.0-or-later.

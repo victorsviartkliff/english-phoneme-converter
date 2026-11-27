@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111522">
-    <meta name="description" content="Converta texto em inglês para pronúncia ARPABET ou IPA. Consulte transcrições por palavra com pronúncia norte-americana e alternativas editáveis.">
+    <meta name="description" content="Converta texto em inglês para ARPABET ou IPA e escolha entre pronúncias dos Estados Unidos, Reino Unido, Escócia e Caribe.">
     <meta name="robots" content="index, follow">
     <title>English Phoneme Converter — Inglês para ARPABET e IPA</title>
     <link rel="canonical" href="https://victorsviartkliff.github.io/english-phoneme-converter/">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="English Phoneme Converter — ARPABET e IPA">
@@ -23,7 +23,7 @@
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Any",
         "inLanguage": "pt-BR",
-        "description": "Converte texto em inglês para transcrição fonética ARPABET ou IPA com pronúncia norte-americana."
+        "description": "Converte texto em inglês para ARPABET ou IPA com seleção de sotaques e dialetos."
       }
     </script>
   </head>
@@ -46,7 +46,7 @@
         <p class="eyebrow"><span class="eyebrow-line"></span> English phoneme converter</p>
         <h1 id="page-title">Texto em inglês.<br><span>Som por som.</span></h1>
         <p class="intro-text">Veja como as palavras são pronunciadas e transforme o texto em <strong>ARPABET</strong> ou <strong>IPA</strong>.</p>
-        <div class="locale-pill"><span aria-hidden="true">◎</span> Pronúncia norte-americana <span class="locale-divider">·</span> CMUdict</div>
+        <div class="locale-pill"><span aria-hidden="true">◎</span> <span id="accent-name">General American</span> <span class="locale-divider">·</span> <span id="accent-source">CMUdict</span></div>
       </section>
 
       <section class="converter-shell" id="converter" aria-label="Conversor de inglês para fonemas">
@@ -75,6 +75,24 @@
               <button type="button" class="format-button" data-format="ipa" aria-pressed="false">IPA</button>
             </div>
           </div>
+          <div class="dialect-row">
+            <label for="accent-select">Sotaque / dialeto</label>
+            <select id="accent-select" aria-label="Escolher sotaque ou dialeto do inglês">
+              <optgroup label="América do Norte">
+                <option value="en-US" data-label="General American" selected>Estados Unidos · General American</option>
+              </optgroup>
+              <optgroup label="Reino Unido">
+                <option value="en" data-label="British English">Inglês britânico · geral</option>
+                <option value="en-GB-x-rp" data-label="Received Pronunciation">Inglaterra · Received Pronunciation (RP)</option>
+                <option value="en-GB-scotland" data-label="Scottish English">Escocês · Scotland</option>
+                <option value="en-GB-x-gbclan" data-label="Lancastrian English">Inglês · Lancashire</option>
+                <option value="en-GB-x-gbcwmd" data-label="West Midlands English">Inglês · West Midlands</option>
+              </optgroup>
+              <optgroup label="Caribe">
+                <option value="en-029" data-label="Caribbean English">Inglês caribenho</option>
+              </optgroup>
+            </select>
+          </div>
           <div id="results" class="results" aria-live="polite" aria-relevant="additions text">
             <div class="empty-state">
               <span class="empty-glyph" aria-hidden="true">/ə/</span>
@@ -92,7 +110,7 @@
         </div>
       </section>
 
-      <div class="quality-note"><span class="quality-icon" aria-hidden="true">i</span><p>Palavras com várias pronúncias podem ser ajustadas no resultado. Termos ausentes no dicionário são marcados para você revisar.</p></div>
+      <div class="quality-note"><span class="quality-icon" aria-hidden="true">i</span><p>General American usa CMUdict e permite escolher pronúncias alternativas. Os outros sotaques usam eSpeak NG e geram uma pronúncia por palavra.</p></div>
 
       <section class="how-section" id="como-funciona" aria-labelledby="how-title">
         <div class="section-label"><span>01</span> COMO FUNCIONA</div>
@@ -122,11 +140,11 @@
         <div class="source-content">
           <div>
             <h2 id="source-title">Uma referência clara.<br><span>Com os limites à vista.</span></h2>
-            <p>O dicionário usa pronúncias norte-americanas do CMU Pronouncing Dictionary. A saída IPA é uma conversão ampla dos fonemas ARPABET e mantém as marcas de acento do dicionário.</p>
+            <p>General American usa o CMU Pronouncing Dictionary. Os demais sotaques usam eSpeak NG. A saída IPA preserva o sistema fonético escolhido; o ARPABET converte para o conjunto simples de símbolos desta ferramenta.</p>
           </div>
           <div class="source-facts">
             <div><span class="fact-number">01</span><p>O dicionário é carregado do próprio site e funciona sem enviar seu texto para um serviço externo.</p></div>
-            <div><span class="fact-number">02</span><p>O contexto pode mudar a pronúncia. Para palavras ambíguas, escolha a variante exibida no resultado.</p></div>
+            <div><span class="fact-number">02</span><p>O contexto pode mudar a pronúncia. No General American, palavras ambíguas mostram variantes para escolher.</p></div>
             <div><span class="fact-number">03</span><p>Nomes próprios, gírias e palavras recentes podem não estar no dicionário.</p></div>
           </div>
         </div>
@@ -138,6 +156,6 @@
       <p>Feito para quem gosta de ouvir como as palavras funcionam.</p>
       <span>ARPABET · IPA · EN</span>
     </footer>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

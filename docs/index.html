@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111522">
+    <meta name="description" content="Converta texto em inglês para ARPABET ou IPA e escolha entre pronúncias dos Estados Unidos, Reino Unido, Escócia e Caribe.">
+    <meta name="robots" content="index, follow">
+    <title>English Phoneme Converter — Inglês para ARPABET e IPA</title>
+    <link rel="canonical" href="https://victorsviartkliff.github.io/english-phoneme-converter/">
+    <link rel="icon" href="/english-phoneme-converter/assets/favicon-BRpbTkXj.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="English Phoneme Converter — ARPABET e IPA">
+    <meta property="og:description" content="Uma ferramenta gratuita para converter palavras e frases em inglês para ARPABET ou IPA.">
+    <meta property="og:url" content="https://victorsviartkliff.github.io/english-phoneme-converter/">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "English Phoneme Converter",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "pt-BR",
+        "description": "Converte texto em inglês para ARPABET ou IPA com seleção de sotaques e dialetos."
+      }
+    </script>
+    <script type="module" crossorigin src="/english-phoneme-converter/assets/index-xGBPxX9c.js"></script>
+    <link rel="stylesheet" crossorigin href="/english-phoneme-converter/assets/index-pSfNLCTm.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#converter">Pular para o conversor</a>
+    <header class="topbar">
+      <a class="brand" href="#topo" aria-label="Syllabic, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>syllabic<span class="brand-dot">.</span></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#fontes">Fontes</a>
+        <a class="nav-badge" href="#converter">Ferramenta gratuita <span aria-hidden="true">↘</span></a>
+      </nav>
+    </header>
+
+    <main id="topo">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> English phoneme converter</p>
+        <h1 id="page-title">Texto em inglês.<br><span>Som por som.</span></h1>
+        <p class="intro-text">Veja como as palavras são pronunciadas e transforme o texto em <strong>ARPABET</strong> ou <strong>IPA</strong>.</p>
+        <div class="locale-pill"><span aria-hidden="true">◎</span> <span id="accent-name">General American</span> <span class="locale-divider">·</span> <span id="accent-source">CMUdict</span></div>
+      </section>
+
+      <section class="converter-shell" id="converter" aria-label="Conversor de inglês para fonemas">
+        <div class="pane input-pane">
+          <div class="pane-heading">
+            <label for="source-text">Seu texto em inglês</label>
+            <span class="heading-detail">INPUT <span class="live-dot"></span></span>
+          </div>
+          <textarea id="source-text" maxlength="2000" spellcheck="true" lang="en" placeholder="Digite ou cole uma palavra, frase ou parágrafo em inglês…" aria-describedby="input-help input-count"></textarea>
+          <div class="input-foot">
+            <p id="input-help">Palavras e contrações são procuradas no dicionário local.</p>
+            <span id="input-count">0 / 2.000</span>
+          </div>
+          <div class="examples" aria-label="Exemplos">
+            <span>EXEMPLOS</span>
+            <button type="button" data-example="The bright voice sounds clear.">Frase curta</button>
+            <button type="button" data-example="I read the book yesterday.">Palavra ambígua</button>
+          </div>
+        </div>
+
+        <div class="pane output-pane">
+          <div class="pane-heading output-heading">
+            <div class="output-title"><span>Transcrição</span><span id="result-count" class="result-count">Aguardando texto</span></div>
+            <div class="format-toggle" role="group" aria-label="Formato da transcrição">
+              <button type="button" class="format-button is-active" data-format="arpabet" aria-pressed="true">ARPABET</button>
+              <button type="button" class="format-button" data-format="ipa" aria-pressed="false">IPA</button>
+            </div>
+          </div>
+          <div class="dialect-row">
+            <label for="accent-select">Sotaque / dialeto</label>
+            <select id="accent-select" aria-label="Escolher sotaque ou dialeto do inglês">
+              <optgroup label="América do Norte">
+                <option value="en-US" data-label="General American" selected>Estados Unidos · General American</option>
+              </optgroup>
+              <optgroup label="Reino Unido">
+                <option value="en" data-label="British English">Inglês britânico · geral</option>
+                <option value="en-GB-x-rp" data-label="Received Pronunciation">Inglaterra · Received Pronunciation (RP)</option>
+                <option value="en-GB-scotland" data-label="Scottish English">Escocês · Scotland</option>
+                <option value="en-GB-x-gbclan" data-label="Lancastrian English">Inglês · Lancashire</option>
+                <option value="en-GB-x-gbcwmd" data-label="West Midlands English">Inglês · West Midlands</option>
+              </optgroup>
+              <optgroup label="Caribe">
+                <option value="en-029" data-label="Caribbean English">Inglês caribenho</option>
+              </optgroup>
+            </select>
+          </div>
+          <div id="results" class="results" aria-live="polite" aria-relevant="additions text">
+            <div class="empty-state">
+              <span class="empty-glyph" aria-hidden="true">/ə/</span>
+              <p>As transcrições aparecem aqui.</p>
+              <span>Digite no campo ao lado para começar.</span>
+            </div>
+          </div>
+          <div class="output-foot">
+            <p id="result-note">ARPABET simples: símbolos sem números de acento.</p>
+            <button type="button" id="copy-button" class="copy-button" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="9" height="10" rx="1.5"/><path d="M12.5 6.5V4a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v9A1.5 1.5 0 0 0 5 14.5h1.5"/></svg>
+              <span>Copiar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="quality-note"><span class="quality-icon" aria-hidden="true">i</span><p>General American usa CMUdict e permite escolher pronúncias alternativas. Os outros sotaques usam eSpeak NG e geram uma pronúncia por palavra.</p></div>
+
+      <section class="how-section" id="como-funciona" aria-labelledby="how-title">
+        <div class="section-label"><span>01</span> COMO FUNCIONA</div>
+        <div class="how-content">
+          <h2 id="how-title">Duas formas de ler os sons.</h2>
+          <div class="format-cards">
+            <article class="format-card arpabet-card">
+              <div class="format-card-top"><span class="format-mark">A</span><span>01 / FORMATO</span></div>
+              <h3>ARPABET</h3>
+              <p>Um conjunto de símbolos ASCII para representar sons do inglês. A saída mostra cada fonema sem números de acento.</p>
+              <code>HH AH L OW</code>
+              <span class="example-caption">hello</span>
+            </article>
+            <article class="format-card ipa-card">
+              <div class="format-card-top"><span class="format-mark">ɪ</span><span>02 / FORMATO</span></div>
+              <h3>IPA</h3>
+              <p>O Alfabeto Fonético Internacional representa sons com símbolos fonéticos. A transcrição mantém o acento principal e secundário.</p>
+              <code>həˈloʊ</code>
+              <span class="example-caption">hello</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="source-section" id="fontes" aria-labelledby="source-title">
+        <div class="section-label"><span>02</span> SOBRE AS PRONÚNCIAS</div>
+        <div class="source-content">
+          <div>
+            <h2 id="source-title">Uma referência clara.<br><span>Com os limites à vista.</span></h2>
+            <p>General American usa o CMU Pronouncing Dictionary. Os demais sotaques usam eSpeak NG. A saída IPA preserva o sistema fonético escolhido; o ARPABET converte para o conjunto simples de símbolos desta ferramenta.</p>
+          </div>
+          <div class="source-facts">
+            <div><span class="fact-number">01</span><p>O dicionário é carregado do próprio site e funciona sem enviar seu texto para um serviço externo.</p></div>
+            <div><span class="fact-number">02</span><p>O contexto pode mudar a pronúncia. No General American, palavras ambíguas mostram variantes para escolher.</p></div>
+            <div><span class="fact-number">03</span><p>Nomes próprios, gírias e palavras recentes podem não estar no dicionário.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="#topo"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>syllabic<span class="brand-dot">.</span></span></a>
+      <p>Feito para quem gosta de ouvir como as palavras funcionam.</p>
+      <span>ARPABET · IPA · EN</span>
+    </footer>
+  </body>
+</html>

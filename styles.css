@@ -71,6 +71,9 @@ textarea:focus { border-color: #aeb3f2; outline: none; box-shadow: 0 0 0 3px rgb
 .format-toggle { display: inline-flex; gap: 3px; padding: 3px; border-radius: 7px; background: #f1f2f8; }
 .format-button { padding: 6px 9px; border: 0; border-radius: 5px; background: transparent; color: #777d91; cursor: pointer; font: 600 9px var(--mono); letter-spacing: .03em; }
 .format-button.is-active { background: white; color: var(--blue); box-shadow: 0 1px 4px rgba(28,32,63,.12); }
+.dialect-row { margin-top: 15px; padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid #e7e9f0; border-radius: 7px; background: #fafbfe; }
+.dialect-row label { color: #777d91; font-size: 10px; font-weight: 650; }
+.dialect-row select { max-width: 72%; padding: 6px 8px; border: 1px solid #e1e4ec; border-radius: 5px; background: white; color: var(--ink); font-size: 10px; }
 .results { flex: 1; min-height: 210px; max-height: 330px; margin: 13px 0; padding: 0 4px 0 0; overflow: auto; scrollbar-color: #cdd1df transparent; scrollbar-width: thin; }
 .empty-state { min-height: 203px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #a1a5b3; text-align: center; }
 .empty-glyph { width: 48px; height: 48px; margin-bottom: 8px; display: grid; place-items: center; border: 1px solid #e5e7ef; border-radius: 50%; color: var(--blue); background: #f8f9ff; font: 15px var(--mono); }
@@ -151,6 +154,7 @@ html[data-dictionary="loading"] .live-dot { background: #dfb34f; animation: puls
   .output-heading { align-items: flex-start; flex-direction: column; }
   .output-title { min-height: 26px; }
   .format-toggle { align-self: flex-end; margin-top: -32px; }
+  .dialect-row select { max-width: 74%; font-size: 9px; }
   .word-row { grid-template-columns: minmax(55px, .7fr) minmax(0, 1.5fr) auto; gap: 7px; padding-right: 2px; padding-left: 4px; }
   .word-label { font-size: 9px; }
   .phoneme-value { font-size: 10px; }

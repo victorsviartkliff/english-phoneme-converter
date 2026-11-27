@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://victorsviartkliff.github.io/english-phoneme-converter/sitemap.xml
