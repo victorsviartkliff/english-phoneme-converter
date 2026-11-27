@@ -20,17 +20,49 @@ const IPA = {
 };
 
 function toIPA(pronunciation) {
-  return pronunciation.split(/\s+/).map((phone) => {
+  const phones = pronunciation.split(/\s+/).map((phone) => {
     const match = phone.match(/^([A-Z]+)([012]?)$/);
     if (!match) return phone;
     const [, symbol, stress] = match;
     let sound = IPA[symbol] || symbol.toLowerCase();
     if (symbol === 'AH' && stress === '0') sound = 'ə';
     if (symbol === 'ER') sound = stress === '0' ? 'ɚ' : 'ɝ';
-    if (VOWELS.has(symbol) && stress === '1') sound = `ˈ${sound}`;
-    if (VOWELS.has(symbol) && stress === '2') sound = `ˌ${sound}`;
-    return sound;
-  }).join('');
+    return { symbol, stress, sound };
+  });
+  const stressAt = new Map();
+  let previousNucleus = -1;
+  for (let index = 0; index < phones.length; index += 1) {
+    const phone = phones[index];
+    if (!VOWELS.has(phone.symbol)) continue;
+    if (phone.stress === '1' || phone.stress === '2') {
+      const onsetStart = previousNucleus < 0
+        ? 0
+        : findOnsetStart(phones, previousNucleus + 1, index);
+      stressAt.set(onsetStart, phone.stress === '1' ? 'ˈ' : 'ˌ');
+    }
+    previousNucleus = index;
+  }
+  return phones.map((phone, index) => `${stressAt.get(index) || ''}${phone.sound}`).join('');
+}
+
+function findOnsetStart(phones, clusterStart, nucleusIndex) {
+  const cluster = phones.slice(clusterStart, nucleusIndex).map((phone) => phone.sound);
+  if (!cluster.length) return nucleusIndex;
+  const legalOnsets = new Set([
+    'p', 'b', 't', 'd', 'k', 'ɡ', 'f', 'v', 'θ', 'ð', 's', 'z', 'ʃ', 'ʒ', 'h',
+    't͡ʃ', 'd͡ʒ', 'm', 'n', 'l', 'ɹ', 'w', 'j', 'st', 'sp', 'sk', 'sm', 'sn', 'sl',
+    'sw', 'θɹ', 'ʃɹ', 'pl', 'bl', 'kl', 'ɡl', 'fl', 'pr', 'bɹ', 'tɹ', 'dɹ', 'kɹ',
+    'pɹ', 'ɡɹ', 'fɹ', 'tw', 'dw', 'kw', 'ɡw', 'spl', 'spɹ', 'stɹ', 'skɹ', 'skw',
+  ]);
+  for (let start = Math.max(0, cluster.length - 3); start < cluster.length; start += 1) {
+    const onset = cluster.slice(start).join('');
+    if (legalOnsets.has(onset)) return clusterStart + start;
+  }
+  return nucleusIndex - 1;
+}
+
+function toSimpleARPAbet(pronunciation) {
+  return pronunciation.replace(/([A-Z]+)[012]\b/g, '$1');
 }
 
 function wordPronunciations(token) {
@@ -40,7 +72,7 @@ function wordPronunciations(token) {
 
 function phonetic(pronunciation) {
   if (format === 'ipa') return `/${toIPA(pronunciation)}/`;
-  return pronunciation;
+  return toSimpleARPAbet(pronunciation);
 }
 
 function updateCount() {
@@ -55,7 +87,7 @@ function render() {
     entries = [];
     results.innerHTML = '<div class="empty-state"><span class="empty-glyph" aria-hidden="true">/ə/</span><p>As transcrições aparecem aqui.</p><span>Digite no campo ao lado para começar.</span></div>';
     resultCount.textContent = 'Aguardando texto';
-    resultNote.textContent = format === 'arpabet' ? 'ARPABET CMU com acento 0, 1 e 2.' : 'IPA amplo com acento principal e secundário.';
+    resultNote.textContent = format === 'arpabet' ? 'ARPABET simples: símbolos sem números de acento.' : 'IPA amplo com acento principal e secundário.';
     copyButton.disabled = true;
     return;
   }
@@ -85,7 +117,7 @@ function render() {
   resultCount.textContent = `${known} de ${entries.length} palavras encontradas`;
   resultNote.textContent = unknown
     ? `${unknown} ${unknown === 1 ? 'palavra não encontrada' : 'palavras não encontradas'}; mantidas como texto.`
-    : format === 'arpabet' ? 'ARPABET CMU com acento 0, 1 e 2.' : 'IPA amplo com acento principal e secundário.';
+    : format === 'arpabet' ? 'ARPABET simples: símbolos sem números de acento.' : 'IPA amplo com acento principal e secundário.';
   copyButton.disabled = known === 0;
 
   results.replaceChildren();
@@ -171,7 +203,7 @@ copyButton.addEventListener('click', async () => {
     if (!entry.pronunciations) return `[${entry.token}]`;
     return format === 'ipa'
       ? toIPA(entry.pronunciations[entry.selected])
-      : entry.pronunciations[entry.selected];
+      : toSimpleARPAbet(entry.pronunciations[entry.selected]);
   }).join('  |  ');
   try {
     await navigator.clipboard.writeText(output);
