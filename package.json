@@ -1,0 +1,11 @@
+{
+  "name": "english-phoneme-converter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:dictionary": "node scripts/build-dictionary.mjs"
+  },
+  "dependencies": {
+    "cmu-pronouncing-dictionary": "3.0.0"
+  }
+}
