@@ -1,6 +1,6 @@
 # English Phoneme Converter
 
-Ferramenta web para converter texto em inglês em transcrições **ARPABET** ou **IPA**. A saída ARPABET simplifica os símbolos removendo os números de acento do CMUdict; por exemplo, `HH AH0 L OW1` aparece como `HH AH L OW`.
+Ferramenta web para converter texto em inglês em transcrições **ARPABET** ou **IPA**, criada por Victor Lucas da Conceição Rodrigues, também conhecido como Victor de Sviartkliff. A saída ARPABET simplifica os símbolos removendo os números de acento do CMUdict e exibe os fonemas em minúsculas; por exemplo, `HH AH0 L OW1` aparece como `hh ah l ow`.
 
 ## Sotaques e dialetos
 

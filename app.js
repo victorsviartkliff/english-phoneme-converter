@@ -75,7 +75,7 @@ function findOnsetStart(phones, clusterStart, nucleusIndex) {
 }
 
 function toSimpleARPAbet(pronunciation) {
-  return pronunciation.replace(/([A-Z]+)[012]\b/g, '$1');
+  return pronunciation.replace(/([A-Z]+)[012]\b/g, '$1').toLocaleLowerCase('en');
 }
 
 function ipaToSimpleARPAbet(ipa) {
@@ -87,7 +87,7 @@ function ipaToSimpleARPAbet(ipa) {
     output += `${output ? ' ' : ''}${match[1]}`;
     source = source.slice(match[0].length);
   }
-  return output;
+  return output.toLocaleLowerCase('en');
 }
 
 function selectedAccent() {

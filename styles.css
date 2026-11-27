@@ -123,6 +123,8 @@ textarea:focus { border-color: #aeb3f2; outline: none; box-shadow: 0 0 0 3px rgb
 .footer .brand-mark { width: 20px; height: 20px; border-radius: 6px; }
 .footer .brand-mark i:nth-child(2) { height: 11px; }
 .footer p { margin: 0; color: #858a9d; font-size: 9px; }
+.site-author { color: #858a9d; font-size: 9px; }
+.site-author a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: #b6bbca; text-underline-offset: 2px; }
 .footer > span:last-child { margin-left: auto; color: #858a9d; font: 9px var(--mono); letter-spacing: .06em; }
 html[data-dictionary="loading"] .live-dot { background: #dfb34f; animation: pulse 1s infinite ease-in-out alternate; }
 @keyframes pulse { to { opacity: .35; } }
