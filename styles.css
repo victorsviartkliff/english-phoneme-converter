@@ -44,6 +44,8 @@ h1 { margin: 0; font-size: clamp(47px, 7vw, 79px); font-weight: 670; line-height
 h1 span { color: var(--blue); }
 .intro-text { max-width: 520px; margin: 20px auto 20px; color: var(--muted-dark); font-size: 15px; line-height: 1.7; }
 .intro-text strong { color: var(--ink); font-weight: 750; }
+.author-byline { margin: -8px auto 18px; color: var(--muted); font-size: 10px; }
+.author-byline a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: #b6bbca; text-underline-offset: 2px; }
 .locale-pill { width: max-content; max-width: 100%; margin: 0 auto; padding: 7px 12px; display: flex; align-items: center; gap: 8px; border: 1px solid #dcdfeb; border-radius: 999px; color: #596077; background: rgba(255,255,255,.52); font-size: 10px; font-weight: 600; }
 .locale-pill > span:first-child { color: var(--blue); font-size: 13px; }
 .locale-divider { color: #a4a8b5; }
