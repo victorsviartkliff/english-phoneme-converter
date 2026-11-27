@@ -2,6 +2,10 @@
 
 Ferramenta web para converter texto em inglês em transcrições **ARPABET** ou **IPA**, criada por Victor Lucas da Conceição Rodrigues, também conhecido como Victor de Sviartkliff. A saída ARPABET simplifica os símbolos removendo os números de acento do CMUdict e exibe os fonemas em minúsculas; por exemplo, `HH AH0 L OW1` aparece como `hh ah l ow`.
 
+## Sobre Victor de Sviartkliff
+
+O conversor foi criado por Victor Lucas da Conceição Rodrigues, que usa o nome artístico Victor de Sviartkliff. [Conheça o autor](https://victorsviartkliff.github.io/english-phoneme-converter/victor-de-sviartkliff/) ou visite seu [perfil no GitHub](https://github.com/victorsviartkliff).
+
 ## Sotaques e dialetos
 
 - **Estados Unidos · General American:** CMU Pronouncing Dictionary, com alternativas quando disponíveis.
@@ -19,7 +23,7 @@ npm run dev
 npm run build
 ```
 
-O build de publicação é criado em `docs/`, pronto para GitHub Pages configurado para a pasta `/docs` da branch `main`. `npm run build:dictionary` regenera `data/cmudict.json` a partir do pacote `cmu-pronouncing-dictionary`.
+O build de publicação é criado em `docs/`, pronto para GitHub Pages configurado para a pasta `/docs` da branch `main`. O build publica a página do conversor e o perfil em `/victor-de-sviartkliff/`. `npm run build:dictionary` regenera `data/cmudict.json` a partir do pacote `cmu-pronouncing-dictionary`.
 
 ## Créditos e licenças
 
